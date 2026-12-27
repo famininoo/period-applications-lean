@@ -1,0 +1,127 @@
+MultivariableMahlerMeasure.boyd_mahler_measure_strict_hierarchy_conjecture {n : ℕ} (hn : 1 ≤ n) :
+  MultivariableMahlerMeasure.intLogMahlerSet n ⊂ MultivariableMahlerMeasure.intLogMahlerSet (n + 1)
+MultivariableMahlerMeasure.hierarchy_by_independence : MultivariableMahlerMeasure.StrictHierarchy
+MultivariableMahlerMeasure.explicit_witness {n N : ℕ} (hn : 1 ≤ n) (hN : 2 ^ (n + 1) ≤ N) :
+  Strict.Orbit.measurement (Witness.P n N) ∈
+    MultivariableMahlerMeasure.intLogMahlerSet (n + 1) \ MultivariableMahlerMeasure.intLogMahlerSet n
+MultivariableMahlerMeasure.exact_period_order {n N : ℕ} (hn : 1 ≤ n) (hN : 2 ^ (n + 1) ≤ N) (j : ℕ) :
+  ↑(Real.pi ^ j * Strict.Orbit.measurement (Witness.P n N)) ∈ OAI.NumberTheory.Transcendence.KZ.periodRing ↔ n ≤ j
+MultivariableMahlerMeasure.transcendental_over_lower_periods {n N : ℕ} (hn : 1 ≤ n) (hN : 2 ^ (n + 1) ≤ N) :
+  Transcendental ↥(Strict.Motion.base n) ↑(Strict.Orbit.measurement (Witness.P n N))
+MultivariableMahlerMeasure.prime_family_independent (k : ℕ) :
+  AlgebraicIndependent (↥(Strict.Motion.base k)) Strict.Motion.family
+MultivariableMahlerMeasure.joint_independence {ι : Type} {k : ℕ} (l : ι → ℕ) (f : ι → Strict.Motion.Point)
+  (hpos : ∀ (i : ι), 1 ≤ l i) (hk : ∀ (i : ι), k ≤ l i) (hb : ∀ (i : ι), 2 ^ (l i + 1) ≤ ↑(f i))
+  (hf : ∀ (n : ℕ), Strict.Motion.MulIndependent fun i => f ↑i) :
+  AlgebraicIndependent ↥(Strict.Motion.base k) fun i => Strict.Motion.value (l i) (f i)
+MultivariableMahlerMeasure.independent_gap_sequence {n : ℕ} (hn : 1 ≤ n) :
+  ∃ x,
+    StrictMono x ∧
+      Filter.Tendsto x Filter.atTop Filter.atTop ∧
+        (∀ (j : ℕ),
+            x j ∈ MultivariableMahlerMeasure.intLogMahlerSet (n + 1) \ MultivariableMahlerMeasure.intLogMahlerSet n) ∧
+          AlgebraicIndependent ↥(Strict.Motion.base n) fun j => ↑(x j)
+MultivariableMahlerMeasure.mahler_field_gap {n m : ℕ} (hn : 1 ≤ n) (hm : n < m) :
+  Strict.Motion.relativeDegree ⋯ = Cardinal.aleph0
+MultivariableMahlerMeasure.period_field_gap {n m : ℕ} (hn : 1 ≤ n) (hm : n < m) :
+  Strict.Motion.relativeDegree ⋯ = Cardinal.aleph0
+MultivariableMahlerMeasure.mixed_field_gap {n : ℕ} (hn : 1 ≤ n) :
+  Algebra.trdeg ↥(Strict.Motion.base n)
+      ↥(IntermediateField.adjoin (↥(Strict.Motion.base n)) (Strict.Motion.layer (n + 1))) =
+    Cardinal.aleph0
+Dilogarithm.classification {z : ℂ} (ha : IsAlgebraic ℚ z) (hz : ‖z‖ ≤ 1) :
+  (Polylog.series 2 z ∈ OAI.NumberTheory.Transcendence.logField ↔ z ∈ Polylog.Dilog.exceptional) ∧
+    (IsAlgebraic (↥OAI.NumberTheory.Transcendence.logField) (Polylog.series 2 z) ↔ z ∈ Polylog.Dilog.exceptional) ∧
+      (IsAlgebraic (↥Polylog.Dilog.Compact.field) (Polylog.series 2 z) ↔ z ∈ Polylog.Dilog.exceptional)
+Dilogarithm.classification_explicit {z : ℂ} (ha : IsAlgebraic ℚ z) (hz : ‖z‖ ≤ 1) :
+  have g := (√5 - 1) / 2;
+  let L := IntermediateField.adjoin ↥(algebraicClosure ℚ ℂ) {w | Complex.exp w ∈ algebraicClosure ℚ ℂ};
+  have Li := ∑' (m : ℕ), z ^ (m + 1) / (↑m + 1) ^ 2;
+  have S := {0, 1, -1, 1 / 2, ↑g, ↑(1 - g), ↑(-g)};
+  (Li ∈ L ↔ z ∈ S) ∧ (IsAlgebraic (↥L) Li ↔ z ∈ S)
+Dilogarithm.outside_seven {z : ℂ} (ha : IsAlgebraic ℚ z) (hz : ‖z‖ ≤ 1) (h : z ∉ Polylog.Dilog.exceptional) :
+  Transcendental
+    (↥(OAI.NumberTheory.Transcendence.MixedTate.shortField OAI.NumberTheory.Transcendence.MumfordTate.HGeometric ⊔
+        OAI.NumberTheory.Transcendence.logField))
+    (Polylog.series 2 z)
+Dilogarithm.negative_half :
+  Transcendental ↥(IntermediateField.adjoin ↥(algebraicClosure ℚ ℂ) {w | Complex.exp w ∈ algebraicClosure ℚ ℂ})
+    ↑(∑' (k : ℕ), (-1 / 2) ^ (k + 1) / (↑k + 1) ^ 2)
+Dilogarithm.eight {x : ℝ} (ha : IsAlgebraic ℚ x) (hx : x ≤ 1) :
+  (↑(Polylog.Dilog.realBranch x) ∈ OAI.NumberTheory.Transcendence.logField ↔ x ∈ Polylog.Dilog.realExceptional) ∧
+    (IsAlgebraic ↥OAI.NumberTheory.Transcendence.logField ↑(Polylog.Dilog.realBranch x) ↔
+        x ∈ Polylog.Dilog.realExceptional) ∧
+      (IsAlgebraic ↥Polylog.Dilog.Compact.field ↑(Polylog.Dilog.realBranch x) ↔ x ∈ Polylog.Dilog.realExceptional)
+Dilogarithm.eight_explicit {x : ℝ} (ha : IsAlgebraic ℚ x) (hx : x ≤ 1) :
+  have g := (√5 - 1) / 2;
+  have S := {0, 1, -1, 1 / 2, g, 1 - g, -g, -(1 + g)};
+  let L := IntermediateField.adjoin ↥(algebraicClosure ℚ ℂ) {w | Complex.exp w ∈ algebraicClosure ℚ ℂ};
+  have Li := if x < 0 then -∫ (t : ℝ) in 0..-x, Real.log (1 + t) / t else ∑' (m : ℕ), x ^ (m + 1) / (↑m + 1) ^ 2;
+  (↑Li ∈ L ↔ x ∈ S) ∧ (IsAlgebraic ↥L ↑Li ↔ x ∈ S)
+Dilogarithm.outside_eight {x : ℝ} (ha : IsAlgebraic ℚ x) (hx : x ≤ 1) (h : x ∉ Polylog.Dilog.realExceptional) :
+  Transcendental
+    ↥(OAI.NumberTheory.Transcendence.MixedTate.shortField OAI.NumberTheory.Transcendence.MumfordTate.HGeometric ⊔
+        OAI.NumberTheory.Transcendence.logField)
+    ↑(Polylog.Dilog.realBranch x)
+Polylog.Selected.strong_polylog_series {ι : Type} {k : ℕ} (hk : 2 ≤ k) (z : ι → ℂ) (ha : ∀ (i : ι), IsAlgebraic ℚ (z i))
+  (hn : ∀ (i : ι), ‖z i‖ ≤ 1) (hi : LinearIndependent ℚ fun i => Polylog.series k (z i)) :
+  LinearIndependent ↥(algebraicClosure ℚ ℂ) fun i => i.elim 1 fun a => Polylog.series k (z a)
+Polylog.Selected.strong_polylog {ι : Type} {k : ℕ} (hk : 1 ≤ k) (z : ι → ℂ) (ha : ∀ (i : ι), IsAlgebraic ℚ (z i))
+  (hn : ∀ (i : ι), ‖z i‖ ≤ 1) (hi : LinearIndependent ℚ fun i => Polylog.value k (z i)) :
+  LinearIndependent ↥(algebraicClosure ℚ ℂ) fun i => i.elim 1 fun a => Polylog.value k (z a)
+ChowlaMilnor.Selected.strong_chowla_milnor (k q : ℕ) (hk : 2 ≤ k) (hq : 2 ≤ q) :
+  LinearIndependent ℚ fun i => i.elim 1 fun a => HurwitzZeta.hurwitzZeta ↑(↑↑a / ↑q) ↑k
+ChowlaMilnor.Selected.simultaneous_weights {S : Finset ℕ} (hs : ∀ n ∈ S, 2 ≤ n) {Q : ℕ → ℕ} [∀ (n : ℕ), NeZero (Q n)]
+  (f : (n : ℕ) → (ZMod (Q n))ˣ → ℚ) (hne : ∃ n ∈ S, ∃ a, f n a ≠ 0) :
+  Transcendental ℚ (∑ n ∈ S, ∑ a, ↑(f n a) * HurwitzZeta.hurwitzZeta ↑(↑(↑a).val / ↑(Q n)) ↑n)
+ChowlaMilnor.Selected.varying_number_fields {S : Finset ℕ} {Q : ℕ → ℕ} [∀ (n : ℕ), NeZero (Q n)] (hs : ∀ n ∈ S, 2 ≤ n)
+  (K : ℕ → IntermediateField ℚ ℂ) [∀ (n : ℕ), FiniteDimensional ℚ ↥(K n)]
+  (dis : ∀ n ∈ S, ChowlaMilnor.rootsField (Q n) ⊓ K n = ⊥) (f : (n : ℕ) → (ZMod (Q n))ˣ → ℂ)
+  (hf : ∀ n ∈ S, ∀ (a : (ZMod (Q n))ˣ), f n a ∈ K n) (hne : ∃ n ∈ S, ∃ a, f n a ≠ 0) :
+  Transcendental ℚ (∑ n ∈ S, ∑ a, f n a * ChowlaMilnor.value n a)
+ChowlaMilnor.Selected.strong_chowla_milnor_number_field {q n : ℕ} [NeZero q] (hn : 2 ≤ n) (K : IntermediateField ℚ ℂ)
+  [FiniteDimensional ℚ ↥K] (dis : ChowlaMilnor.rootsField q ⊓ K = ⊥) :
+  LinearIndependent ↥K fun i => i.elim 1 fun a => HurwitzZeta.hurwitzZeta ↑(↑↑a / ↑q) ↑n
+ChowlaMilnor.Selected.strong_hamahata {ι : Type} [Fintype ι] [Nonempty ι] {q k : ι → ℕ} (hk : ∀ (i : ι), 0 < k i)
+  (hq : ∀ (i : ι), 1 < q i) (K : IntermediateField ℚ ℂ) [FiniteDimensional ℚ ↥K]
+  (hir : Irreducible (Polynomial.cyclotomic (∏ i, q i) ↥K)) (hco : Pairwise fun i j => (q i).Coprime (q j)) :
+  LinearIndependent ↥K fun o => o.elim 1 fun a => ∏ i, iteratedDeriv (k i) Complex.digamma (↑↑(a i) / ↑(q i))
+ChowlaMilnor.Selected.hamahata {ι : Type} [Fintype ι] [Nonempty ι] {q k : ι → ℕ} (hk : ∀ (i : ι), 0 < k i)
+  (hq : ∀ (i : ι), 2 < q i) (K : IntermediateField ℚ ℂ) [FiniteDimensional ℚ ↥K]
+  (hir : Irreducible (Polynomial.cyclotomic (∏ i, q i) ↥K)) (hco : Pairwise fun i j => (q i).Coprime (q j)) :
+  LinearIndependent ↥K fun a => ∏ i, iteratedDeriv (k i) Complex.digamma (↑↑(a i) / ↑(q i))
+ChowlaMilnor.Selected.varying_product_fields {J : Type} [Fintype J] {ι : J → Type} [(j : J) → Fintype (ι j)]
+  [(j : J) → DecidableEq (ι j)] [∀ (j : J), Nonempty (ι j)] {k q : (j : J) → ι j → ℕ}
+  [∀ (j : J) (i : ι j), NeZero (q j i)] (hk : ∀ (j : J) (i : ι j), 2 ≤ k j i)
+  (hw : Function.Injective fun j => ChowlaMilnor.Products.totalWeight (k j)) (K : J → IntermediateField ℚ ℂ)
+  [∀ (j : J), FiniteDimensional ℚ ↥(K j)] (hir : ∀ (j : J), Irreducible (Polynomial.cyclotomic (∏ i, q j i) ↥(K j)))
+  (hco : ∀ (j : J), Pairwise fun i u => (q j i).Coprime (q j u)) (f : (j : J) → ChowlaMilnor.Products.Tuple (q j) → ℂ)
+  (hf : ∀ (j : J) (a : ChowlaMilnor.Products.Tuple (q j)), f j a ∈ K j) (hne : ∃ j a, f j a ≠ 0) :
+  Transcendental ℚ (∑ j, ∑ a, f j a * ChowlaMilnor.Products.values (k j) a)
+Polylog.Power.Selected.positive_points_above {ι : Type} (x : ι → ℂˣ) (hx : ∀ (i : ι), Polylog.Power.Positive (x i))
+  (hi : Polylog.Power.Multiplicative x) (r : ℕ) :
+  AlgebraicIndependent ↥(Polylog.Power.cubicField r) fun z => Polylog.series (↑z.2 + 4) ↑(x z.1)
+Polylog.Power.Selected.all_prime_powers_above (d : Nat.Primes → ℕ) (hd : ∀ (p : Nat.Primes), 0 < d p) (r : ℕ) :
+  AlgebraicIndependent ↥(Polylog.Power.cubicField r) fun z => Polylog.series (↑z.2 + 4) (↑↑z.1 ^ d z.1)⁻¹
+Polylog.Power.Selected.binary_above (r : ℕ) :
+  AlgebraicIndependent ↥(Polylog.Power.cubicField r) fun z => Polylog.series (↑z + 4) 2⁻¹
+Polylog.Power.Selected.positive_trilog_above {t : ℝ} (ha : IsAlgebraic ℚ t) (h0 : 0 < t) (h1 : t < 1) :
+  Transcendental (↥(Polylog.Power.cutoff 2)) (Polylog.series 3 ↑t)
+Polylog.Power.Selected.exact_positive_dimension {t : ℝ} (ha : IsAlgebraic ℚ t) (h0 : 0 < t) (h1 : t < 1) {n : ℕ}
+  (hn : 3 ≤ n) :
+  ∃ z,
+    ↑z = Polylog.series n ↑t ∧
+      OAI.NumberTheory.Transcendence.KZ.IsRealPeriodIn n z ∧
+        ∀ r < n, Transcendental ↥(Strict.Motion.base r) ↑z ∧ ¬OAI.NumberTheory.Transcendence.KZ.IsRealPeriodIn r z
+Polylog.Power.Selected.cyclotomic_mem_cubic {x : ℂˣ} (hx : IsOfFinOrder x) (n r : ℕ) :
+  Polylog.series (n + 2) ↑x ∈ Polylog.Power.cubicField r
+'MultivariableMahlerMeasure.boyd_mahler_measure_strict_hierarchy_conjecture' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MultivariableMahlerMeasure.joint_independence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dilogarithm.classification_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dilogarithm.eight_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polylog.Selected.strong_polylog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowlaMilnor.Selected.strong_chowla_milnor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowlaMilnor.Selected.hamahata' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polylog.Power.Selected.exact_positive_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+/.lake/
+/.inputs/
+/build/
+__pycache__/
+*.olean*
+*.ir*
