@@ -115,6 +115,26 @@ Polylog.Power.Selected.exact_positive_dimension {t : ℝ} (ha : IsAlgebraic ℚ 
         ∀ r < n, Transcendental ↥(Strict.Motion.base r) ↑z ∧ ¬OAI.NumberTheory.Transcendence.KZ.IsRealPeriodIn r z
 Polylog.Power.Selected.cyclotomic_mem_cubic {x : ℂˣ} (hx : IsOfFinOrder x) (n r : ℕ) :
   Polylog.series (n + 2) ↑x ∈ Polylog.Power.cubicField r
+Polylog.Power.exact_real_dimension {t : ℝ} (ha : IsAlgebraic ℚ t) (ht : |t| < 1) (h0 : t ≠ 0) {n : ℕ} (hn : 1 ≤ n) :
+  ∃ z,
+    ↑z = Polylog.series n ↑t ∧
+      OAI.NumberTheory.Transcendence.KZ.IsRealPeriodIn n z ∧
+        ∀ r < n,
+          ↑z ∉ OAI.NumberTheory.Transcendence.KZ.Degree.integralSpan r ∧
+            ¬OAI.NumberTheory.Transcendence.KZ.IsRealPeriodIn r z
+Polylog.Power.product_presentation {m n : ℕ} {u v : ℝ} (hu : OAI.NumberTheory.Transcendence.KZ.IsRealPeriodIn m u)
+  (hv : OAI.NumberTheory.Transcendence.KZ.IsRealPeriodIn n v) :
+  OAI.NumberTheory.Transcendence.KZ.IsRealPeriodIn (m + n) (u * v)
+Polylog.Power.polynomial_span_degree {t : ℝ} (ha : IsAlgebraic ℚ t) (ht : |t| < 1) (h0 : t ≠ 0) {n : ℕ} (hn : 1 ≤ n)
+  (d : ℕ) (F : Polynomial ↥OAI.NumberTheory.Transcendence.qbar) :
+  (Polynomial.aeval (Polylog.series n ↑t)) F ∈ OAI.NumberTheory.Transcendence.KZ.Degree.integralSpan d ↔
+    F.natDegree * n ≤ d
+Polylog.Power.exact_power_dimension {t : ℝ} (ha : IsAlgebraic ℚ t) (ht : |t| < 1) (h0 : t ≠ 0) {n : ℕ} (hn : 1 ≤ n)
+  (k : ℕ) :
+  ∃ z,
+    ↑z = Polylog.series n ↑t ^ k ∧
+      OAI.NumberTheory.Transcendence.KZ.IsRealPeriodIn (k * n) z ∧
+        ∀ d < k * n, ¬OAI.NumberTheory.Transcendence.KZ.IsRealPeriodIn d z
 'MultivariableMahlerMeasure.boyd_mahler_measure_strict_hierarchy_conjecture' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -125,3 +145,5 @@ Polylog.Power.Selected.cyclotomic_mem_cubic {x : ℂˣ} (hx : IsOfFinOrder x) (n
 'ChowlaMilnor.Selected.strong_chowla_milnor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ChowlaMilnor.Selected.hamahata' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Polylog.Power.Selected.exact_positive_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polylog.Power.polynomial_span_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polylog.Power.exact_power_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]

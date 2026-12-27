@@ -1026,8 +1026,19 @@
     "OAI.NumberTheory.Transcendence.Proofs.ExponentialAndLogarithmIndependence"
    ]
   },
+  "Power.IntegralDegree": {
+   "sha256": "33753dd4c9d8381da1b9ba681ced4bcc8edece698dac1aaaccd692f45d64f38e",
+   "deps": [
+    "Low.Period",
+    "Strict.WeightOne",
+    "Poly.Quotient",
+    "Power.Presentation",
+    "PeriodInputs"
+   ],
+   "oai": []
+  },
   "Applications": {
-   "sha256": "54cc0c07a1a27614d8e45ee3fa619f2bd0435d46685cf97369c0f606a0e6c380",
+   "sha256": "5efc24ce11889dd8f01ae3ad56ed663970ee023b5176b4cd3e4a86015db86a86",
    "deps": [
     "Reductions",
     "Mahler",
@@ -1035,7 +1046,8 @@
     "Dilog.RealFinal",
     "Poly.Selected",
     "CM.Selected",
-    "Power.Selected"
+    "Power.Selected",
+    "Power.IntegralDegree"
    ],
    "oai": []
   }

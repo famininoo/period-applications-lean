@@ -5,6 +5,7 @@ import Dilog.RealFinal
 import Poly.Selected
 import CM.Selected
 import Power.Selected
+import Power.IntegralDegree
 /-!
 # Entry points for all the period applications
 
@@ -45,6 +46,11 @@ can inspect all the targets in one run using the names in theorems.txt.
 #check Polylog.Power.Selected.exact_positive_dimension
 #check Polylog.Power.Selected.cyclotomic_mem_cubic
 
+#check Polylog.Power.exact_real_dimension
+#check Polylog.Power.product_presentation
+#check Polylog.Power.polynomial_span_degree
+#check Polylog.Power.exact_power_dimension
+
 #print axioms MultivariableMahlerMeasure.boyd_mahler_measure_strict_hierarchy_conjecture
 #print axioms MultivariableMahlerMeasure.joint_independence
 #print axioms Dilogarithm.classification_explicit
@@ -53,3 +59,5 @@ can inspect all the targets in one run using the names in theorems.txt.
 #print axioms ChowlaMilnor.Selected.strong_chowla_milnor
 #print axioms ChowlaMilnor.Selected.hamahata
 #print axioms Polylog.Power.Selected.exact_positive_dimension
+#print axioms Polylog.Power.polynomial_span_degree
+#print axioms Polylog.Power.exact_power_dimension

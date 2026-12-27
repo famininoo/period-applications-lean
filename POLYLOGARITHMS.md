@@ -18,6 +18,18 @@ is jointly algebraically independent over $C_r$, with weight and argument as sep
 
 **Linear descent.** Fix an integer weight $k\ge1$. For algebraic arguments in the closed disk, rational independence of a family of classical polylogarithms implies independence of that family together with 1 over $\overline{\mathbb Q}$. This is the strong polylogarithm conjecture formulated by Chatterjee in [Conjecture 4](https://arxiv.org/pdf/1308.6448#page=3). The weight-one convention is $-\log(1-z)$ for the principal logarithm. The independence hypothesis excludes $z=1$ there. In weights at least two all values are given by the absolutely convergent series.
 
+## The signed open interval and arbitrary powers
+
+Let $V_d$ be the $\overline{\mathbb Q}$-linear span of all real periods with at most $d$ integration variables. Here we allow finite algebraic linear combinations. Passing to the field $P_d$ allows additional operations such as products and divisions. For every real algebraic $0<|x|<1$, every $n\ge1$ and every nonzero $F\in\overline{\mathbb Q}[T]$,
+$$
+F(\operatorname{Li}_n(x))\in V_d \quad\Longleftrightarrow\quad n\deg F\le d .
+$$
+In particular the power $\operatorname{Li}_n(x)^j$ has a single presentation in $nj$ variables and none in fewer. This includes $j=0$ by the convention of integration over a point. The Lean statement also allows the zero polynomial, whose natural degree in Mathlib is zero.
+
+The proof in [Power.IntegralDegree](Power/IntegralDegree.lean) uses the degree bound along the identity Hodge cocharacter. The cube formula gives a real integral with value $z=\operatorname{Li}_n(x)$, and $xz\ge x^2/2>0$ since the denominator is strictly between $0$ and $2$. The depth-one matrix has $z$ as its bottom-left entry. Along the cocharacter this entry becomes $t^n z$. If $F(z)\in V_d$, a polynomial of degree at most $d$ agrees with $F(t^n z)$ for every nonzero complex $t$. The two polynomials coincide, and the latter has degree $n\deg F$. The converse follows by multiplying presentations on separate coordinate blocks. The formal proof handles the semialgebraic product domain, the renamed denominator polynomials and integrability before applying Fubini.
+
+The stronger statement about transcendence over the entire field $P_r$ for positive arguments and weights at least three uses the derivation argument below. It cannot extend unchanged to all weights. For example $\operatorname{Li}_2(1/2)$ is already expressible in terms of $\pi$ and $\log 2$.
+
 ## Mechanism
 
 The standard period matrix has first column $1,\operatorname{Li}_1(z),\ldots,\operatorname{Li}_n(z)$. Its other nonzero entries are

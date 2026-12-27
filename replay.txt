@@ -1,9 +1,9 @@
-Imported Applications, 33 targets
-Collected 116305 declarations
-Collected 218244 declarations
-Reachable declarations 245982, including 77933 in OAI
+Imported Applications, 37 targets
+Collected 118106 declarations
+Collected 218309 declarations
+Reachable declarations 246005, including 77934 in OAI
 Reachable axioms [Quot.sound, Classical.choice, propext]
-Submitting 1173 selected declarations for kernel replay.
+Submitting 1188 selected declarations for kernel replay.
 PASS MultivariableMahlerMeasure.boyd_mahler_measure_strict_hierarchy_conjecture
 PASS MultivariableMahlerMeasure.hierarchy_by_independence
 PASS MultivariableMahlerMeasure.explicit_witness
@@ -37,4 +37,8 @@ PASS Polylog.Power.Selected.binary_above
 PASS Polylog.Power.Selected.positive_trilog_above
 PASS Polylog.Power.Selected.exact_positive_dimension
 PASS Polylog.Power.Selected.cyclotomic_mem_cubic
+PASS Polylog.Power.exact_real_dimension
+PASS Polylog.Power.product_presentation
+PASS Polylog.Power.polynomial_span_degree
+PASS Polylog.Power.exact_power_dimension
 Application replay passed over the listed compiled dependencies.

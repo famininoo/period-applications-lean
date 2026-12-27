@@ -6,10 +6,10 @@ The checked entry point is [Applications](Applications.lean). The exact signatur
 * Mathlib revision [d13f23b723b8](https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612)
 * OpenAI math revision [0364b3e06d1c](https://github.com/openai/math/tree/0364b3e06d1c3b91010358658966a9ae79491f15)
 * 3303 selected upstream Lean modules compiled from source, including 8 files with documented changes.
-* 130 application modules compiled locally.
-* 33 named theorem targets audited by following dependencies in their proof terms.
-* 245,982 reachable declarations in the combined graph, of which 77,933 are in the OAI namespace.
-* 1,173 declarations rechecked in a separate kernel replay over the compiled upstream environment. All 33 original theorem types and proof terms matched the replay.
+* 131 application modules compiled locally.
+* 37 named theorem targets audited by following dependencies in their proof terms.
+* 246,005 reachable declarations in the combined graph, of which 77,934 are in the OAI namespace.
+* 1,188 declarations rechecked in a separate kernel replay over the compiled upstream environment. All 37 original theorem types and proof terms matched the replay.
 * Mathlib and its pinned dependencies came from an existing local Mathlib cache.
 
 The final result files instantiate the geometric and logarithmic inputs. The specializations and the period comparison proofs use the source adaptations documented in [PATCHES.md](PATCHES.md).

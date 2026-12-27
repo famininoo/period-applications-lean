@@ -31,3 +31,7 @@ Polylog.Power.Selected.binary_above
 Polylog.Power.Selected.positive_trilog_above
 Polylog.Power.Selected.exact_positive_dimension
 Polylog.Power.Selected.cyclotomic_mem_cubic
+Polylog.Power.exact_real_dimension
+Polylog.Power.product_presentation
+Polylog.Power.polynomial_span_degree
+Polylog.Power.exact_power_dimension
