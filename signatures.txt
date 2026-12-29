@@ -135,15 +135,201 @@ Polylog.Power.exact_power_dimension {t : ℝ} (ha : IsAlgebraic ℚ t) (ht : |t|
     ↑z = Polylog.series n ↑t ^ k ∧
       OAI.NumberTheory.Transcendence.KZ.IsRealPeriodIn (k * n) z ∧
         ∀ d < k * n, ¬OAI.NumberTheory.Transcendence.KZ.IsRealPeriodIn d z
+Polylog.Power.Tower.joint_iff {z : ℂ} (ha : IsAlgebraic ℚ z) (hz : ‖z‖ ≤ 1) {s : Set ℕ} {r : ℕ}
+  (hs : ∀ n ∈ s, 2 ≤ n ∧ r < n) :
+  (AlgebraicIndependent ↥(Polylog.Power.Tower.ambient r s) fun n => Polylog.series (↑n) z) ↔
+    ∀ n ∈ s, ¬Polylog.Power.Tower.Exceptional z n
+Polylog.Power.Tower.log_criterion {z : ℂ} (ha : IsAlgebraic ℚ z) (hz : ‖z‖ ≤ 1) {n : ℕ} (hn : 2 ≤ n) :
+  (Polylog.series n z ∈ OAI.NumberTheory.Transcendence.logField ↔ Polylog.Power.Tower.Exceptional z n) ∧
+    (IsAlgebraic (↥OAI.NumberTheory.Transcendence.logField) (Polylog.series n z) ↔
+        Polylog.Power.Tower.Exceptional z n) ∧
+      (IsAlgebraic (↥(Polylog.Power.Tower.ambient (n - 1) {n})) (Polylog.series n z) ↔
+        Polylog.Power.Tower.Exceptional z n)
+Polylog.Power.Tower.family {ι : Type} {x : ι → ℂˣ} (hx : ∀ (i : ι), Polylog.Power.Closed (x i))
+  (hi : Polylog.Power.Multiplicative x) (r : ℕ) :
+  AlgebraicIndependent ↥(Polylog.Power.Tower.extended r) fun u => Polylog.series (↑u).2 ↑(x (↑u).1)
+ChowlaMilnor.Relative.rows_iff {d : ℕ} {J : Type} {I : J → Type} {k q : J → ℕ} [∀ (j : J), NeZero (q j)]
+  (hk : ∀ (j : J), 2 ≤ k j) (hd : ∀ (j : J), d < k j) (hi : Function.Injective k)
+  (f : (j : J) → I j → (ZMod (q j))ˣ → ↥(Strict.Motion.base d)) :
+  (AlgebraicIndependent ↥(Strict.Motion.base d) fun a => ChowlaMilnor.Relative.form (k a.fst) (f a.fst a.snd)) ↔
+    ∀ (j : J), LinearIndependent ↥(Strict.Motion.base d) fun i => ChowlaMilnor.Relative.antisym (k j) (f j i)
+ChowlaMilnor.Relative.noncritical_values {d : ℕ} {J : Type} {k q : J → ℕ} [∀ (j : J), NeZero (q j)]
+  (hk : ∀ (j : J), 2 ≤ k j) (hd : ∀ (j : J), d < k j) (hi : Function.Injective k) :
+  AlgebraicIndependent ↥(Strict.Motion.base d) fun p => ChowlaMilnor.Relative.L (k p.fst) ↑p.snd
+ChowlaMilnor.Relative.primitive_values (d : ℕ) : AlgebraicIndependent ↥(Strict.Motion.base d) fun i => (↑i).val
+ChowlaMilnor.Relative.polynomial_iff {d N : ℕ} [NeZero N] {I : Type} {m : I → ℕ} [∀ (i : I), NeZero (m i)]
+  (k : I → ChowlaMilnor.Relative.Weight d) (h : ∀ (i : I), m i ∣ N) (a : (i : I) → (ZMod (m i))ˣ)
+  (P : MvPolynomial I ↥(Strict.Motion.base d)) :
+  (MvPolynomial.aeval fun i => ChowlaMilnor.value (↑(k i)) (a i)) P = 0 ↔
+    (MvPolynomial.aeval fun i => ChowlaMilnor.Relative.normal (k i) ⋯ (a i)) P = 0
+ChowlaMilnor.Relative.product_rank {d N : ℕ} [NeZero N] (K : Type) [Field K] [Algebra K ↥(Strict.Motion.base d)]
+  [Algebra K ℂ] [IsScalarTower K ↥(Strict.Motion.base d) ℂ] {J : Type} {I : J → Type} [(j : J) → Fintype (I j)]
+  {m : (j : J) → I j → ℕ} [∀ (j : J) (i : I j), NeZero (m j i)] (k : (j : J) → I j → ChowlaMilnor.Relative.Weight d)
+  (h : ∀ (j : J) (i : I j), m j i ∣ N) (a : (j : J) → (i : I j) → (ZMod (m j i))ˣ) :
+  Module.finrank K ↥(Submodule.span K (Set.range fun j => ∏ i, ChowlaMilnor.value (↑(k j i)) (a j i))) =
+    Module.finrank K ↥(Submodule.span K (Set.range fun j => ∏ i, ChowlaMilnor.Relative.normal (k j i) ⋯ (a j i)))
+ChowlaMilnor.Relative.product_independent_iff {d N : ℕ} [NeZero N] (K : Type) [Field K]
+  [Algebra K ↥(Strict.Motion.base d)] [Algebra K ℂ] [IsScalarTower K ↥(Strict.Motion.base d) ℂ] {J : Type}
+  {I : J → Type} [(j : J) → Fintype (I j)] {m : (j : J) → I j → ℕ} [∀ (j : J) (i : I j), NeZero (m j i)]
+  (k : (j : J) → I j → ChowlaMilnor.Relative.Weight d) (h : ∀ (j : J) (i : I j), m j i ∣ N)
+  (a : (j : J) → (i : I j) → (ZMod (m j i))ˣ) :
+  (LinearIndependent K fun j => ∏ i, ChowlaMilnor.value (↑(k j i)) (a j i)) ↔
+    LinearIndependent K fun j => ∏ i, ChowlaMilnor.Relative.normal (k j i) ⋯ (a j i)
+ChowlaMilnor.Dimension.product {I : Type} [Fintype I] {n m b : I → ℕ} [∀ (i : I), NeZero (m i)]
+  (hn : ∀ (i : I), 2 ≤ n i) (hb : ∀ (i : I), 1 ≤ b i) (hm : ∀ (i : I), b i ≤ m i) :
+  ∃ z,
+    ↑z = ∏ i, ChowlaMilnor.Hypercube.H (n i) (m i) (b i) ∧
+      OAI.NumberTheory.Transcendence.KZ.IsRealPeriodIn (∑ i, n i) z ∧
+        ∀ d < ∑ i, n i,
+          ↑z ∉ OAI.NumberTheory.Transcendence.KZ.Degree.integralSpan d ∧
+            ¬OAI.NumberTheory.Transcendence.KZ.IsRealPeriodIn d z
+ChowlaMilnor.Dimension.polynomial_product {I : Type} [Fintype I] {n m b : I → ℕ} [∀ (i : I), NeZero (m i)]
+  (hn : ∀ (i : I), 2 ≤ n i) (hb : ∀ (i : I), 1 ≤ b i) (hm : ∀ (i : I), b i ≤ m i)
+  (F : Polynomial ↥OAI.NumberTheory.Transcendence.qbar) (d : ℕ) :
+  (Polynomial.aeval (∏ i, ChowlaMilnor.Hypercube.H (n i) (m i) (b i))) F ∈
+      OAI.NumberTheory.Transcendence.KZ.Degree.integralSpan d ↔
+    F.natDegree * ∑ i, n i ≤ d
+ChowlaMilnor.Dimension.products_test {N : ℕ} [NeZero N] {J : Type} {I : J → Type} [(j : J) → Fintype (I j)]
+  {m : (j : J) → I j → ℕ} [∀ (j : J) (i : I j), NeZero (m j i)] (s : Finset J)
+  (k : (j : J) → I j → ChowlaMilnor.Relative.Weight 0) (h : ∀ (j : J) (i : I j), m j i ∣ N)
+  (a : (j : J) → (i : I j) → (ZMod (m j i))ˣ) (c : J → ↥OAI.NumberTheory.Transcendence.qbar) (d : ℕ) :
+  ∑ j ∈ s, ↑(c j) * ∏ i, ChowlaMilnor.value (↑(k j i)) (a j i) ∈
+      OAI.NumberTheory.Transcendence.KZ.Degree.integralSpan d ↔
+    ∀ r > d,
+      ∑ j ∈ s with ∑ i, ↑(k j i) = r,
+          MvPolynomial.C ((algebraMap ↥OAI.NumberTheory.Transcendence.qbar ↥(Strict.Motion.base 0)) (c j)) *
+            ∏ i, ChowlaMilnor.Relative.normal (k j i) ⋯ (a j i) =
+        0
+ChowlaMilnor.Multiple.exact_mzv {s : List ℕ} (hs : OAI.NumberTheory.Transcendence.MixedTate.Hoffman.Admissible s) :
+  OAI.NumberTheory.Transcendence.KZ.IsRealPeriodIn s.sum (OAI.NumberTheory.Transcendence.MixedTate.Hoffman.mzv s) ∧
+    ∀ d < s.sum,
+      ↑(OAI.NumberTheory.Transcendence.MixedTate.Hoffman.mzv s) ∉
+          OAI.NumberTheory.Transcendence.KZ.Degree.integralSpan d ∧
+        ¬OAI.NumberTheory.Transcendence.KZ.IsRealPeriodIn d (OAI.NumberTheory.Transcendence.MixedTate.Hoffman.mzv s)
+ChowlaMilnor.Multiple.exact_power_mzv {s : List ℕ} (hs : OAI.NumberTheory.Transcendence.MixedTate.Hoffman.Admissible s)
+  (j : ℕ) :
+  OAI.NumberTheory.Transcendence.KZ.IsRealPeriodIn (j * s.sum)
+      (OAI.NumberTheory.Transcendence.MixedTate.Hoffman.mzv s ^ j) ∧
+    ∀ d < j * s.sum,
+      ↑(OAI.NumberTheory.Transcendence.MixedTate.Hoffman.mzv s ^ j) ∉
+          OAI.NumberTheory.Transcendence.KZ.Degree.integralSpan d ∧
+        ¬OAI.NumberTheory.Transcendence.KZ.IsRealPeriodIn d (OAI.NumberTheory.Transcendence.MixedTate.Hoffman.mzv s ^ j)
+ChowlaMilnor.Multiple.exact_mzv_space {n : ℕ} {z : ℂ}
+  (hz : z ∈ OAI.NumberTheory.Transcendence.MixedTate.Hoffman.mzvSpace (↥OAI.NumberTheory.Transcendence.qbar) n)
+  (hne : z ≠ 0) (d : ℕ) : z ∈ OAI.NumberTheory.Transcendence.KZ.Degree.integralSpan d ↔ n ≤ d
+ChowlaMilnor.Fibers.wan_mixed {I J : Type} [Fintype I] [Fintype J] {n q a : J → ℕ} [∀ (j : J), NeZero (q j)]
+  (s : I → List ℕ) (hs : ∀ (i : I), OAI.NumberTheory.Transcendence.MixedTate.Hoffman.Admissible (s i))
+  (hn : ∀ (j : J), 2 ≤ n j) (ha : ∀ (j : J), 1 ≤ a j) (hq : ∀ (j : J), a j ≤ q j) :
+  ∃ x,
+    ↑x =
+        (∏ i, ↑(OAI.NumberTheory.Transcendence.MixedTate.Hoffman.mzv (s i))) *
+          ∏ j, ChowlaMilnor.Hypercube.H (n j) (q j) (a j) ∧
+      ChowlaMilnor.Fibers.Wan x (∑ i, (s i).sum + ∑ j, n j + 1) ∧
+        OAI.NumberTheory.Transcendence.KZ.IsRealPeriodIn (∑ i, (s i).sum + ∑ j, n j) x ∧
+          ∀ d < ∑ i, (s i).sum + ∑ j, n j, ↑x ∉ ChowlaMilnor.Fibers.semiSpan d
+ChowlaMilnor.Fibers.wan_mzv {s : List ℕ} (hs : OAI.NumberTheory.Transcendence.MixedTate.Hoffman.Admissible s) (j : ℕ) :
+  ChowlaMilnor.Fibers.Wan (OAI.NumberTheory.Transcendence.MixedTate.Hoffman.mzv s ^ j) (j * s.sum + 1)
+ChowlaMilnor.Fibers.wan_hurwitz {J : Type} [Fintype J] {n q a : J → ℕ} [∀ (j : J), NeZero (q j)]
+  (hn : ∀ (j : J), 2 ≤ n j) (ha : ∀ (j : J), 1 ≤ a j) (hq : ∀ (j : J), a j ≤ q j) :
+  ∃ x, ↑x = ∏ j, ChowlaMilnor.Hypercube.H (n j) (q j) (a j) ∧ ChowlaMilnor.Fibers.Wan x (∑ j, n j + 1)
+ChowlaMilnor.Fibers.viu_sos (n : ℕ) :
+  ChowlaMilnor.Fibers.CompactVolumeIn (n + 1) (Real.pi ^ n) ∧ ChowlaMilnor.Fibers.Wan (Real.pi ^ n) (n + 1)
+ChowlaMilnor.Fibers.wan_problem_two {x y : ℂ} (hx : x ∈ OAI.NumberTheory.Transcendence.KZ.periodRing)
+  (hy : y ∈ OAI.NumberTheory.Transcendence.KZ.periodRing) (ht : Transcendental ℚ x) (hu : Transcendental ℚ y) :
+  ¬ChowlaMilnor.Fibers.AtMostOne (x * y)
+ChowlaMilnor.Fibers.compact_iff {n : ℕ} {x : ℝ} :
+  ChowlaMilnor.Fibers.CompactVolumeIn (n + 1) x ↔ ChowlaMilnor.Fibers.VolumeIn (n + 1) x
+ChowlaMilnor.Fibers.wan_two_roof {x : ℝ} :
+  ChowlaMilnor.Fibers.Wan x 2 ↔ Transcendental ℚ x ∧ ChowlaMilnor.Fibers.Roof 1 |x|
+ChowlaMilnor.Fibers.signed_iff {n : ℕ} {x : ℝ} :
+  ChowlaMilnor.Fibers.IntegralIn n x ↔ ChowlaMilnor.Fibers.CompactVolumeIn (n + 1) |x|
+ChowlaMilnor.Fibers.volume_filtration {n : ℕ} {z : ℂ} :
+  ChowlaMilnor.Fibers.ComplexVolumeIn (n + 1) z ↔ z ∈ ChowlaMilnor.Fibers.semiSpan n
+ChowlaMilnor.Fibers.compact_filtration {n : ℕ} {z : ℂ} :
+  z ∈ ChowlaMilnor.Fibers.semiSpan n ↔
+    ChowlaMilnor.Fibers.CompactVolumeIn (n + 1) |z.re| ∧ ChowlaMilnor.Fibers.CompactVolumeIn (n + 1) |z.im|
+ChowlaMilnor.Fibers.volume_product {m n : ℕ} {z w : ℂ} (hz : ChowlaMilnor.Fibers.ComplexVolumeIn (n + 1) z)
+  (hw : ChowlaMilnor.Fibers.ComplexVolumeIn (m + 1) w) : ChowlaMilnor.Fibers.ComplexVolumeIn (n + m + 1) (z * w)
+ChowlaMilnor.Fibers.complex_wan_two {z : ℂ} :
+  ChowlaMilnor.Fibers.ComplexWan z 2 ↔
+    Transcendental ℚ z ∧ ChowlaMilnor.Fibers.Roof 1 |z.re| ∧ ChowlaMilnor.Fibers.Roof 1 |z.im|
+ChowlaMilnor.Fibers.exact_mixed {I J T : Type} [Fintype I] [Fintype J] [Fintype T] (s : I → List ℕ)
+  (hs : ∀ (i : I), OAI.NumberTheory.Transcendence.MixedTate.Hoffman.Admissible (s i)) {m q a : J → ℕ}
+  [∀ (j : J), NeZero (q j)] (hm : ∀ (j : J), 2 ≤ m j) (ha : ∀ (j : J), 1 ≤ a j) (hq : ∀ (j : J), a j ≤ q j) {l : T → ℕ}
+  (hl : ∀ (i : T), 1 ≤ l i) (t : T → ℝ) (ht : ∀ (i : T), IsAlgebraic ℚ (t i)) (h0 : ∀ (i : T), t i ≠ 0)
+  (h1 : ∀ (i : T), |t i| < 1) (p : T → ℕ) :
+  ∃ z,
+    ↑z =
+        ((∏ i, ↑(OAI.NumberTheory.Transcendence.MixedTate.Hoffman.mzv (s i))) *
+            ∏ j, ChowlaMilnor.Hypercube.H (m j) (q j) (a j)) *
+          ∏ i, Polylog.series (l i) ↑(t i) ^ p i ∧
+      ChowlaMilnor.Fibers.Exact (∑ i, (s i).sum + ∑ j, m j + ∑ i, p i * l i) z
 'MultivariableMahlerMeasure.boyd_mahler_measure_strict_hierarchy_conjecture' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'MultivariableMahlerMeasure.hierarchy_by_independence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultivariableMahlerMeasure.explicit_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultivariableMahlerMeasure.exact_period_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultivariableMahlerMeasure.transcendental_over_lower_periods' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MultivariableMahlerMeasure.prime_family_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MultivariableMahlerMeasure.joint_independence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultivariableMahlerMeasure.independent_gap_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultivariableMahlerMeasure.mahler_field_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultivariableMahlerMeasure.period_field_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultivariableMahlerMeasure.mixed_field_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dilogarithm.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Dilogarithm.classification_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dilogarithm.outside_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dilogarithm.negative_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dilogarithm.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Dilogarithm.eight_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dilogarithm.outside_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polylog.Selected.strong_polylog_series' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Polylog.Selected.strong_polylog' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ChowlaMilnor.Selected.strong_chowla_milnor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowlaMilnor.Selected.simultaneous_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowlaMilnor.Selected.varying_number_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowlaMilnor.Selected.strong_chowla_milnor_number_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowlaMilnor.Selected.strong_hamahata' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ChowlaMilnor.Selected.hamahata' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowlaMilnor.Selected.varying_product_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polylog.Power.Selected.positive_points_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polylog.Power.Selected.all_prime_powers_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polylog.Power.Selected.binary_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polylog.Power.Selected.positive_trilog_above' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Polylog.Power.Selected.exact_positive_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polylog.Power.Selected.cyclotomic_mem_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polylog.Power.exact_real_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polylog.Power.product_presentation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Polylog.Power.polynomial_span_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Polylog.Power.exact_power_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polylog.Power.Tower.joint_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polylog.Power.Tower.log_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polylog.Power.Tower.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowlaMilnor.Relative.rows_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowlaMilnor.Relative.noncritical_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowlaMilnor.Relative.primitive_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowlaMilnor.Relative.polynomial_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowlaMilnor.Relative.product_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowlaMilnor.Relative.product_independent_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowlaMilnor.Dimension.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowlaMilnor.Dimension.polynomial_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowlaMilnor.Dimension.products_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowlaMilnor.Multiple.exact_mzv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowlaMilnor.Multiple.exact_power_mzv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowlaMilnor.Multiple.exact_mzv_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowlaMilnor.Fibers.wan_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowlaMilnor.Fibers.wan_mzv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowlaMilnor.Fibers.wan_hurwitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowlaMilnor.Fibers.viu_sos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowlaMilnor.Fibers.wan_problem_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowlaMilnor.Fibers.compact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowlaMilnor.Fibers.wan_two_roof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowlaMilnor.Fibers.signed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowlaMilnor.Fibers.volume_filtration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowlaMilnor.Fibers.compact_filtration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowlaMilnor.Fibers.volume_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowlaMilnor.Fibers.complex_wan_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowlaMilnor.Fibers.exact_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]

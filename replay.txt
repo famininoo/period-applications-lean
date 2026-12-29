@@ -1,9 +1,9 @@
-Imported Applications, 37 targets
-Collected 118106 declarations
-Collected 218309 declarations
-Reachable declarations 246005, including 77934 in OAI
+Imported FullLibrary, 65 targets
+Collected 101201 declarations
+Collected 203836 declarations
+Reachable declarations 247301, including 78275 in OAI
 Reachable axioms [Quot.sound, Classical.choice, propext]
-Submitting 1188 selected declarations for kernel replay.
+Submitting 1801 selected declarations for kernel replay.
 PASS MultivariableMahlerMeasure.boyd_mahler_measure_strict_hierarchy_conjecture
 PASS MultivariableMahlerMeasure.hierarchy_by_independence
 PASS MultivariableMahlerMeasure.explicit_witness
@@ -41,4 +41,32 @@ PASS Polylog.Power.exact_real_dimension
 PASS Polylog.Power.product_presentation
 PASS Polylog.Power.polynomial_span_degree
 PASS Polylog.Power.exact_power_dimension
+PASS Polylog.Power.Tower.joint_iff
+PASS Polylog.Power.Tower.log_criterion
+PASS Polylog.Power.Tower.family
+PASS ChowlaMilnor.Relative.rows_iff
+PASS ChowlaMilnor.Relative.noncritical_values
+PASS ChowlaMilnor.Relative.primitive_values
+PASS ChowlaMilnor.Relative.polynomial_iff
+PASS ChowlaMilnor.Relative.product_rank
+PASS ChowlaMilnor.Relative.product_independent_iff
+PASS ChowlaMilnor.Dimension.product
+PASS ChowlaMilnor.Dimension.polynomial_product
+PASS ChowlaMilnor.Dimension.products_test
+PASS ChowlaMilnor.Multiple.exact_mzv
+PASS ChowlaMilnor.Multiple.exact_power_mzv
+PASS ChowlaMilnor.Multiple.exact_mzv_space
+PASS ChowlaMilnor.Fibers.wan_mixed
+PASS ChowlaMilnor.Fibers.wan_mzv
+PASS ChowlaMilnor.Fibers.wan_hurwitz
+PASS ChowlaMilnor.Fibers.viu_sos
+PASS ChowlaMilnor.Fibers.wan_problem_two
+PASS ChowlaMilnor.Fibers.compact_iff
+PASS ChowlaMilnor.Fibers.wan_two_roof
+PASS ChowlaMilnor.Fibers.signed_iff
+PASS ChowlaMilnor.Fibers.volume_filtration
+PASS ChowlaMilnor.Fibers.compact_filtration
+PASS ChowlaMilnor.Fibers.volume_product
+PASS ChowlaMilnor.Fibers.complex_wan_two
+PASS ChowlaMilnor.Fibers.exact_mixed
 Application replay passed over the listed compiled dependencies.

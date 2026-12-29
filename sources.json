@@ -2,7 +2,7 @@
  "openai_math": "0364b3e06d1c3b91010358658966a9ae79491f15",
  "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
  "targets": [
-  "Applications"
+  "FullLibrary"
  ],
  "lean": "4.34.1",
  "local": {
@@ -1048,6 +1048,422 @@
     "CM.Selected",
     "Power.Selected",
     "Power.IntegralDegree"
+   ],
+   "oai": []
+  },
+  "DiskTower.Motion": {
+   "sha256": "a168a40af558be229d71a0d0fa73beacdf33ac403eb6f1fc1c623cea7741eb79",
+   "deps": [
+    "Power.Tower",
+    "Dilog.Axis"
+   ],
+   "oai": []
+  },
+  "DiskTower.Separation": {
+   "sha256": "2b3bd26fb6035b9a2f63cbfd659014621e30e195b29116c31741b390a58f6ff5",
+   "deps": [
+    "DiskTower.Motion"
+   ],
+   "oai": []
+  },
+  "DiskTower.Family": {
+   "sha256": "d1e1e486ffb703d5a0413e1846abe4b5addd3b32e939f4026afe4485b245d6fc",
+   "deps": [
+    "DiskTower.Separation",
+    "Power.Restrictions"
+   ],
+   "oai": []
+  },
+  "DiskTower.Trace": {
+   "sha256": "6bcd7e15b1ed36f47572525be2762500b906374bc0f740bb9c4d109a822a39f8",
+   "deps": [
+    "DiskTower.Family"
+   ],
+   "oai": [
+    "OAI.NumberTheory.Transcendence.Fields.Automorphism"
+   ]
+  },
+  "DiskTower.Bounds": {
+   "sha256": "021d18b9741ac45cd3597bfb2124698dfab5b312dabc5b5805fcf7d4937aafd1",
+   "deps": [
+    "DiskTower.Family"
+   ],
+   "oai": []
+  },
+  "CMRelative.Orbit": {
+   "sha256": "0aa79f845f0294f957802820a020e52d332fa8f3f13563d82232592ccc7e24a6",
+   "deps": [
+    "CM.Series",
+    "Strict.Ground",
+    "Strict.Step"
+   ],
+   "oai": [
+    "OAI.NumberTheory.Transcendence.MixedTate.ArchVelocity",
+    "OAI.NumberTheory.Transcendence.MixedTate.MZVPaths",
+    "OAI.NumberTheory.Transcendence.MixedTate.Dirichlet.Li",
+    "OAI.NumberTheory.Transcendence.Arith.Local.ModCyc",
+    "OAI.NumberTheory.Transcendence.Fields.TopAuto"
+   ]
+  },
+  "DiskTower.Cyclotomic": {
+   "sha256": "19a9bf13c3806c62723b5241445469b14b73051d0b3b51e1d7c24703038b1dc0",
+   "deps": [
+    "DiskTower.Trace",
+    "DiskTower.Bounds",
+    "CMRelative.Orbit"
+   ],
+   "oai": []
+  },
+  "DiskTower.Real": {
+   "sha256": "8fe0b8defdcc73aaa0df750478d72cea091b2f5b864971433779a947b537eba6",
+   "deps": [
+    "DiskTower.Family",
+    "Power.IntegralDegree"
+   ],
+   "oai": []
+  },
+  "DiskTower.Endpoints": {
+   "sha256": "7188987bac7218e3d129934f7ae45d001fed73e3332ef41d54a5d163ddd852e0",
+   "deps": [
+    "Dilog.Small"
+   ],
+   "oai": []
+  },
+  "DiskTower.Classification": {
+   "sha256": "e6378cef95681fbcb946be530aef403cd6cadb8a45cc4d9e8a74344d280516f2",
+   "deps": [
+    "DiskTower.Cyclotomic",
+    "DiskTower.Real",
+    "DiskTower.Endpoints"
+   ],
+   "oai": []
+  },
+  "DiskTower.Joint": {
+   "sha256": "2c980174f656716aa964a4360fd007ab790042992cbee26ad20ed0a6ab7aa1fc",
+   "deps": [
+    "DiskTower.Classification"
+   ],
+   "oai": [
+    "OAI.NumberTheory.Transcendence.Proofs.ExponentialAndLogarithmIndependence"
+   ]
+  },
+  "CMRelative.Translation": {
+   "sha256": "1e0a5a1ebdea1d1b8a4ba5d4d1288e44ba789d6c9629eab1823b82ee94dc9eb3",
+   "deps": [
+    "CM.ProductLinear",
+    "CM.Velocity"
+   ],
+   "oai": [
+    "OAI.NumberTheory.Transcendence.Shared.CDer"
+   ]
+  },
+  "CMRelative.Coordinates": {
+   "sha256": "b76c04ee5f94640e841345d1ecc7eb136005cc2d7b80ad437c853d7be6c777c2",
+   "deps": [
+    "CMRelative.Translation"
+   ],
+   "oai": [
+    "OAI.NumberTheory.Transcendence.Shared.TatePi",
+    "OAI.NumberTheory.Transcendence.Fields.Kaehler"
+   ]
+  },
+  "CMRelative.Dual": {
+   "sha256": "4cb0b65b12045266a33d08e8bfbd654d6f033f93a217674f8828f10756e69c23",
+   "deps": [
+    "CMRelative.Coordinates"
+   ],
+   "oai": []
+  },
+  "CMRelative.Connect": {
+   "sha256": "66d6fac74ec9c11428899c912b7d446b4cf9f2e8fe24731a5c967dde1ea6ca7b",
+   "deps": [
+    "CMRelative.Orbit",
+    "CMRelative.Translation",
+    "PeriodInputs"
+   ],
+   "oai": []
+  },
+  "CMRelative.Matroid": {
+   "sha256": "b90c6c967c1bda51c528604568e779c79e40f87661b6d7f68eaf547fcfa9d5ac",
+   "deps": [
+    "CMRelative.Dual",
+    "CMRelative.Connect"
+   ],
+   "oai": []
+  },
+  "CMRelative.Character": {
+   "sha256": "af1ba4da952539d2a7bed516cd8bcb14fc2cc37f12a17f3ce58bd87cd38fab0f",
+   "deps": [
+    "CMRelative.Coordinates"
+   ],
+   "oai": []
+  },
+  "CMRelative.Alphabet": {
+   "sha256": "3baa06d26d837d3797dbd14a4b5270463dd14253bdc0e1ff6db1188d092d4a0b",
+   "deps": [
+    "CMRelative.Matroid",
+    "CMRelative.Character"
+   ],
+   "oai": []
+  },
+  "CMRelative.Fourier": {
+   "sha256": "3bfa0d45ac4dbd09bf9e54dbde99ad0fc146191adff437b3a73d36fec0d0fb6b",
+   "deps": [
+    "CMRelative.Character"
+   ],
+   "oai": []
+  },
+  "CMRelative.Primitive": {
+   "sha256": "4a2b2b17f542da965670cc25a48f12275e87dbd898145b07c86a9903b93ae9e4",
+   "deps": [
+    "CMRelative.Alphabet",
+    "CMRelative.Fourier"
+   ],
+   "oai": [
+    "OAI.NumberTheory.Transcendence.MixedTate.Dirichlet.Index"
+   ]
+  },
+  "CMRelative.Hypercube": {
+   "sha256": "0abdfdf20b0488f132568b47310d26db567964bcef084160daf4bb429c731810",
+   "deps": [
+    "CM.Series",
+    "Power.Presentation"
+   ],
+   "oai": []
+  },
+  "CMRelative.Box": {
+   "sha256": "f68ce7b76d322246b5eeb82e9b0015bdecd2ccc1dda841e52a1a050da8ffd408",
+   "deps": [
+    "CMRelative.Hypercube",
+    "Power.IntegralDegree"
+   ],
+   "oai": []
+  },
+  "CMRelative.Weight": {
+   "sha256": "7ed0e3a603c76acb2e5e6d626198435f8a5e046359349051804ea11290d17d8d",
+   "deps": [
+    "Power.IntegralDegree",
+    "Poly.Rows"
+   ],
+   "oai": []
+  },
+  "CMRelative.Dimension": {
+   "sha256": "c2ecaee740ba11b51a74a3b49cdba3da798c99f94bccc3340902d5ace7508fd8",
+   "deps": [
+    "CMRelative.Box",
+    "CMRelative.Weight",
+    "CM.Translate"
+   ],
+   "oai": []
+  },
+  "CMRelative.Spectrum": {
+   "sha256": "cd051a33599e071da3af2cd75ef0d7127861658c3f9b620197d20dc9932f3aad",
+   "deps": [
+    "CMRelative.Dimension"
+   ],
+   "oai": []
+  },
+  "CMRelative.Normal": {
+   "sha256": "434cf8985bbf9fdc387d5f7e6493b03b8ef59a1dfbc38c57f5501fdf961f10fc",
+   "deps": [
+    "CMRelative.Alphabet",
+    "CMRelative.Fourier"
+   ],
+   "oai": []
+  },
+  "CMRelative.Rank": {
+   "sha256": "8ccee731b5e75ce62c5d377cb56de4e0d934d214d75b9400054c67818be9b324",
+   "deps": [
+    "CMRelative.Normal"
+   ],
+   "oai": []
+  },
+  "CMRelative.Test": {
+   "sha256": "8672a5d4b5b3a60b65efdbc29d729fbeebb1a4100050bec0b5d4bae2f964253a",
+   "deps": [
+    "CMRelative.Spectrum",
+    "CMRelative.Rank"
+   ],
+   "oai": []
+  },
+  "CMRelative.Cuts": {
+   "sha256": "fc3403e44123cf9389fc5b24653a18695faede276a47a8cee4f90f2af66cac93",
+   "deps": [],
+   "oai": []
+  },
+  "CMRelative.Vertical": {
+   "sha256": "8ca8e1d0c47e852b5851141610d6a14747f5657fea301550c661082ef1ca21de",
+   "deps": [
+    "CMRelative.Cuts"
+   ],
+   "oai": [
+    "OAI.NumberTheory.Transcendence.Geo.SA.Points"
+   ]
+  },
+  "CMRelative.Slice": {
+   "sha256": "afc925694574bab52284a39acdba7bbcda07f41411d2eeb8403e8ef2682784d6",
+   "deps": [
+    "CMRelative.Vertical"
+   ],
+   "oai": [
+    "OAI.NumberTheory.Transcendence.MumfordTate.KZ.Ring"
+   ]
+  },
+  "CMRelative.SACost": {
+   "sha256": "3e9707acfca8494696ebdba96944c47808e10219c9aaaee8c84a58e027928063",
+   "deps": [
+    "CMRelative.Slice",
+    "CMRelative.Spectrum"
+   ],
+   "oai": []
+  },
+  "CMRelative.Gaps": {
+   "sha256": "4bd825f2ab3c8e79150e6b74220073c4fafb79e3542be02e5cc2d6ef55073137",
+   "deps": [],
+   "oai": []
+  },
+  "CMRelative.Blocks": {
+   "sha256": "2df821236ea1823d30d058bde08ed0f7eae770c530a1336f88ebf6ef44988f5b",
+   "deps": [
+    "CMRelative.Gaps",
+    "Power.Cube"
+   ],
+   "oai": [
+    "OAI.NumberTheory.Transcendence.MixedTate.Hoffman.Series"
+   ]
+  },
+  "CMRelative.Nested": {
+   "sha256": "48a2ec2b34579af658fd56c35cfd79ce288d807db51649171f9f4cead3462105",
+   "deps": [
+    "CMRelative.Blocks",
+    "Power.Presentation"
+   ],
+   "oai": []
+  },
+  "CMRelative.MZVGrade": {
+   "sha256": "5e13a13d3e632fbbcce49b5dfb61c26b8ea439aa211abf4590a8ede642971d6c",
+   "deps": [
+    "CMRelative.Weight"
+   ],
+   "oai": [
+    "OAI.NumberTheory.Transcendence.MixedTate.Hoffman.Confluence",
+    "OAI.NumberTheory.Transcendence.MixedTate.MZVPaths"
+   ]
+  },
+  "CMRelative.Multiple": {
+   "sha256": "1888dcde33088fc4877abe72dfb27d129f90660b518f6190ddf2e257595ab5a3",
+   "deps": [
+    "CMRelative.Nested",
+    "CMRelative.MZVGrade",
+    "CMRelative.Spectrum"
+   ],
+   "oai": []
+  },
+  "CMRelative.Positive": {
+   "sha256": "ee7a356eec6e3b552419e34c93a0df132cf6678140a202e8fcbdaa7a3414246d",
+   "deps": [
+    "CMRelative.SACost",
+    "CMRelative.Multiple"
+   ],
+   "oai": []
+  },
+  "CMRelative.Wan": {
+   "sha256": "a3d288e2bba8ec26459fb8937a03c3fab2c63b23d54ae92afe9d4adc54616351",
+   "deps": [
+    "CMRelative.Positive"
+   ],
+   "oai": []
+  },
+  "CMRelative.Compact": {
+   "sha256": "1f28fbbc0da7f722c8b7a781502182b84117fd4e3abffd92bb1f962bd84f48e6",
+   "deps": [
+    "CMRelative.Slice",
+    "Power.Cube"
+   ],
+   "oai": []
+  },
+  "CMRelative.Pi": {
+   "sha256": "0e5c8c266289df01deaf80249177b5e578fe1410fc0ef5fa6225fa498b911d6b",
+   "deps": [
+    "CMRelative.Wan",
+    "CMRelative.Compact"
+   ],
+   "oai": []
+  },
+  "CMRelative.Small": {
+   "sha256": "3a43b9b06d41afd9bdc45f211adbe18639c8f14069ecc7c19486fa112cf5a2a7",
+   "deps": [
+    "CMRelative.Positive"
+   ],
+   "oai": []
+  },
+  "CMRelative.Regular": {
+   "sha256": "66d08de5fd4155fff321f04124084b060595a579d128094cbc9503abcfb45d7c",
+   "deps": [
+    "CMRelative.Small",
+    "CMRelative.Compact"
+   ],
+   "oai": []
+  },
+  "CMRelative.Halve": {
+   "sha256": "a21450d8b26dd105b5c0289e0f011e2ee5b0bfd1a95c3841d35fb48a912dd561",
+   "deps": [
+    "CMRelative.Slice",
+    "Power.Cube"
+   ],
+   "oai": []
+  },
+  "CMRelative.Flatten": {
+   "sha256": "8a3a182c69ef50e5b6dfdb49bbb6b5e627423e3a65addcfbf4d9124a8e520055",
+   "deps": [
+    "CMRelative.Halve"
+   ],
+   "oai": []
+  },
+  "CMRelative.Signed": {
+   "sha256": "d4424c9c46d4e11565b2a824a5eafd926ed80af4e1fea93e18b3fab7790c26e4",
+   "deps": [
+    "CMRelative.Regular",
+    "CMRelative.Flatten"
+   ],
+   "oai": []
+  },
+  "CMRelative.Mixed": {
+   "sha256": "b3530f181a37d8b61638dadea8a1ea63eb37b7fbf105685e8338bffc81f9804e",
+   "deps": [
+    "CMRelative.Signed",
+    "CMRelative.Wan"
+   ],
+   "oai": []
+  },
+  "CMRelative.Units": {
+   "sha256": "48ffec63d873206d1fa41075a11557b0507ec94dbd12f6c592b2bc6a7f3ecfbe",
+   "deps": [
+    "CMRelative.Small",
+    "Strict.Bridge"
+   ],
+   "oai": [
+    "OAI.NumberTheory.Transcendence.MumfordTate.A.HodgeAssembly"
+   ]
+  },
+  "CMRelative.ComplexVolume": {
+   "sha256": "d8389c4344f74afb5ed9d8e1f9d344d12da1f8c1800a0bf3a7ee19befced2ee8",
+   "deps": [
+    "CMRelative.Signed",
+    "CMRelative.Units"
+   ],
+   "oai": []
+  },
+  "FullLibrary": {
+   "sha256": "eada59af6addaccd14b56d6d91971bfe2b90f2a478b8b01341bfb5e6c6c6702d",
+   "deps": [
+    "Applications",
+    "DiskTower.Joint",
+    "CMRelative.Primitive",
+    "CMRelative.Test",
+    "CMRelative.Pi",
+    "CMRelative.Mixed",
+    "CMRelative.ComplexVolume"
    ],
    "oai": []
   }
@@ -26730,6 +27146,83 @@
     "OAI.NumberTheory.Transcendence.Proofs.ZetaAndExponentials",
     "OAI.NumberTheory.Transcendence.Tensor.Dual.Transfer",
     "OAI.NumberTheory.Transcendence.Tensor.Dual.TransferSpec"
+   ]
+  },
+  "OAI.NumberTheory.Transcendence.MixedTate.Hoffman.PolylogCoeff": {
+   "blob": "fb35703434eeedc6f51667b774ec73bdd8f41ecd",
+   "deps": [
+    "OAI.NumberTheory.Transcendence.MixedTate.Hoffman.KZ"
+   ]
+  },
+  "OAI.NumberTheory.Transcendence.MixedTate.Hoffman.Series": {
+   "blob": "feaa50be2bae82182141c5209745e6a2f907e2d6",
+   "deps": [
+    "OAI.NumberTheory.Transcendence.MixedTate.Hoffman.PolylogCoeff"
+   ]
+  },
+  "OAI.NumberTheory.Transcendence.MixedTate.Hoffman.Deletion": {
+   "blob": "f3658785089dd89a41acb1b99c7072dc7d9a913c",
+   "deps": [
+    "OAI.NumberTheory.Transcendence.MixedTate.Hoffman.PolylogCoeff"
+   ]
+  },
+  "OAI.NumberTheory.Transcendence.MixedTate.Hoffman.Reduction": {
+   "blob": "88993b38e7cbc082d0e0dd266355e8f09b7851a0",
+   "deps": [
+    "OAI.NumberTheory.Transcendence.MixedTate.Hoffman.Deletion"
+   ]
+  },
+  "OAI.NumberTheory.Transcendence.MixedTate.Hoffman.PolylogDeriv": {
+   "blob": "f69fbe0de5d9eec4eacd76b4bbd5e00e9ad4eb9d",
+   "deps": [
+    "OAI.NumberTheory.Transcendence.MixedTate.Hoffman.Reduction"
+   ]
+  },
+  "OAI.NumberTheory.Transcendence.MixedTate.Hoffman.Confluence": {
+   "blob": "8c094d0ad8149899b0a5286bb1d8dc2ce0e41a2d",
+   "deps": [
+    "OAI.NumberTheory.Transcendence.MixedTate.Hoffman.PolylogDeriv",
+    "OAI.NumberTheory.Transcendence.MixedTate.Hoffman.Series"
+   ]
+  },
+  "OAI.NumberTheory.Transcendence.Groups.WeightedBasis": {
+   "blob": "ae7a10868a6c1e77fc1db77b6890ed2c082565c7",
+   "deps": []
+  },
+  "OAI.NumberTheory.Transcendence.Groups.Hodge.Growth": {
+   "blob": "a7ae5961fa06330bd37b72c03cd548543b87e3b0",
+   "deps": [
+    "OAI.NumberTheory.Transcendence.Groups.Hodge.Exhaust",
+    "OAI.NumberTheory.Transcendence.Groups.Hodge.Generate",
+    "OAI.NumberTheory.Transcendence.Groups.Representation.Weight",
+    "OAI.NumberTheory.Transcendence.Groups.WeightedBasis"
+   ]
+  },
+  "OAI.NumberTheory.Transcendence.MumfordTate.A.Separators": {
+   "blob": "72308681b5cb4f833a8151ad29fe59d6788fe3bd",
+   "deps": [
+    "OAI.NumberTheory.Transcendence.Groups.Affine.Basic",
+    "OAI.NumberTheory.Transcendence.Groups.Group.Defs",
+    "OAI.NumberTheory.Transcendence.Groups.RationalPoint"
+   ]
+  },
+  "OAI.NumberTheory.Transcendence.MumfordTate.A.Determinant": {
+   "blob": "55dbda07e5842533f0ff36f6670b4dd3cf85fe3f",
+   "deps": [
+    "OAI.NumberTheory.Transcendence.Groups.Affine.Units",
+    "OAI.NumberTheory.Transcendence.Groups.Hodge.Generate",
+    "OAI.NumberTheory.Transcendence.Groups.RSys.Joint",
+    "OAI.NumberTheory.Transcendence.Groups.RationalPoint",
+    "OAI.NumberTheory.Transcendence.MumfordTate.A.Separators",
+    "OAI.NumberTheory.Transcendence.MumfordTate.G.ConclusionDefs"
+   ]
+  },
+  "OAI.NumberTheory.Transcendence.MumfordTate.A.HodgeAssembly": {
+   "blob": "539a890b329adacd7b69f6f254e63982059babd6",
+   "deps": [
+    "OAI.NumberTheory.Transcendence.Groups.Hodge.Action",
+    "OAI.NumberTheory.Transcendence.Groups.Hodge.Growth",
+    "OAI.NumberTheory.Transcendence.MumfordTate.A.Determinant"
    ]
   }
  }
