@@ -2,7 +2,15 @@
 
 This repository studies how period comparison and derivations constrain algebraic relations between special values. It is an AI-assisted Lean 4 development with explicit statements, mathematical notes and a reproducible source selection. The code uses [OpenAI's period library](https://github.com/openai/math/tree/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/Transcendence). The [prior work](PRIOR-WORK.md) includes overlapping results and earlier approaches. We make no priority claim.
 
-## New results in the extended library
+## Automorphisms preserving every degree
+
+[The degree-preserving automorphism problem](AUTOMORPHISMS.md) has an affirmative existence answer. For every nonzero algebraic $c$ there is an automorphism of the effective period ring fixing the algebraic numbers and sending $\pi$ to $c\pi$. Even when $\pi$ is fixed, each prime logarithm can be independently translated by an arbitrary algebraic multiple of $2\pi i$, simultaneously over all primes. See [the geometric argument](GEOMETRIC-VELOCITY.md), [the sign-condition statement](Scale/Answer.lean) and [the family of translations](Scale/Shear.lean).
+
+## Effective periods in fields of special values
+
+[The rational function criterion](EFFECTIVE-QUOTIENTS.md) identifies precisely when a quotient in the specified independent Dirichlet or classical polylogarithm coordinates and $\pi$ is an effective period. For example $\zeta(3)/\zeta(5)$ is not an effective period. [The Mahler field theorem](MEASURE-FIELD.md) shows that the field generated over the algebraic numbers by our unnormalized independent hierarchy witnesses meets the effective period ring exactly in the algebraic numbers.
+
+## Further results
 
 * [Classical polylogarithms at one algebraic argument](DISK-TOWERS.md). For a fixed point in the closed unit disk, remove the weights where the value belongs to the field of algebraic numbers and all algebraic logarithms. All remaining weights starting at two are jointly algebraically independent over that field. The exceptional arguments are the seven listed below in weight two, zero in odd weights, and $0,1,-1$ in even weights above two. The theorem allows a larger field including all the untested weights, even at other algebraic points in the disk.
 * [Hurwitz products and Dirichlet values](RELATIVE-HURWITZ.md). The rank and polynomial identities of arbitrary finite lists of Hurwitz products with overlapping denominators reduce to explicit polynomial computations. The coefficient field may include all periods of dimension strictly below the smallest weight. The noncritical primitive Dirichlet values are jointly algebraically independent over this field.

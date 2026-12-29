@@ -1,9 +1,9 @@
-Imported FullLibrary, 65 targets
-Collected 101201 declarations
-Collected 203836 declarations
-Reachable declarations 247301, including 78275 in OAI
+Imported FullLibrary, 84 targets
+Collected 110190 declarations
+Collected 214722 declarations
+Reachable declarations 247666, including 78388 in OAI
 Reachable axioms [Quot.sound, Classical.choice, propext]
-Submitting 1801 selected declarations for kernel replay.
+Submitting 1997 selected declarations for kernel replay.
 PASS MultivariableMahlerMeasure.boyd_mahler_measure_strict_hierarchy_conjecture
 PASS MultivariableMahlerMeasure.hierarchy_by_independence
 PASS MultivariableMahlerMeasure.explicit_witness
@@ -53,6 +53,9 @@ PASS ChowlaMilnor.Relative.product_independent_iff
 PASS ChowlaMilnor.Dimension.product
 PASS ChowlaMilnor.Dimension.polynomial_product
 PASS ChowlaMilnor.Dimension.products_test
+PASS ChowlaMilnor.Transport.dirichlet_quotient
+PASS ChowlaMilnor.Transport.disk_quotient
+PASS ChowlaMilnor.Transport.family_quotient
 PASS ChowlaMilnor.Multiple.exact_mzv
 PASS ChowlaMilnor.Multiple.exact_power_mzv
 PASS ChowlaMilnor.Multiple.exact_mzv_space
@@ -69,4 +72,20 @@ PASS ChowlaMilnor.Fibers.compact_filtration
 PASS ChowlaMilnor.Fibers.volume_product
 PASS ChowlaMilnor.Fibers.complex_wan_two
 PASS ChowlaMilnor.Fibers.exact_mixed
+PASS ChowlaMilnor.Contraction.mahler_quotient
+PASS ChowlaMilnor.Contraction.mahler_intersection
+PASS ChowlaMilnor.Contraction.measure_field
+PASS ChowlaMilnor.Contraction.prime_field
+PASS ChowlaMilnor.Automorphisms.entry
+PASS ChowlaMilnor.Automorphisms.exists_derivation
+PASS ChowlaMilnor.Automorphisms.period_iff
+PASS PeriodScaling.action
+PASS PeriodScaling.arbitrary_scale
+PASS PeriodScaling.wan_automorphism
+PASS PeriodScaling.bound_carrier
+PASS PeriodScaling.bound_automorphism
+PASS PeriodScaling.other
+PASS PeriodScaling.not_only_identity_and_conjugation
+PASS PeriodScaling.translates
+PASS PeriodScaling.simultaneous
 Application replay passed over the listed compiled dependencies.

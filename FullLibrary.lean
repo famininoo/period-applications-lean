@@ -5,6 +5,10 @@ import CMRelative.Test
 import CMRelative.Pi
 import CMRelative.Mixed
 import CMRelative.ComplexVolume
+import CMRelative.Dirichlet
+import CMRelative.Disk
+import Scale.Shear
+import CMMeasure.Infinite
 
 /- Complete types and logical dependencies of the selected statements. -/
 
@@ -57,6 +61,9 @@ import CMRelative.ComplexVolume
 #check ChowlaMilnor.Dimension.product
 #check ChowlaMilnor.Dimension.polynomial_product
 #check ChowlaMilnor.Dimension.products_test
+#check ChowlaMilnor.Transport.dirichlet_quotient
+#check ChowlaMilnor.Transport.disk_quotient
+#check ChowlaMilnor.Transport.family_quotient
 #check ChowlaMilnor.Multiple.exact_mzv
 #check ChowlaMilnor.Multiple.exact_power_mzv
 #check ChowlaMilnor.Multiple.exact_mzv_space
@@ -73,6 +80,22 @@ import CMRelative.ComplexVolume
 #check ChowlaMilnor.Fibers.volume_product
 #check ChowlaMilnor.Fibers.complex_wan_two
 #check ChowlaMilnor.Fibers.exact_mixed
+#check ChowlaMilnor.Contraction.mahler_quotient
+#check ChowlaMilnor.Contraction.mahler_intersection
+#check ChowlaMilnor.Contraction.measure_field
+#check ChowlaMilnor.Contraction.prime_field
+#check ChowlaMilnor.Automorphisms.entry
+#check ChowlaMilnor.Automorphisms.exists_derivation
+#check ChowlaMilnor.Automorphisms.period_iff
+#check PeriodScaling.action
+#check PeriodScaling.arbitrary_scale
+#check PeriodScaling.wan_automorphism
+#check PeriodScaling.bound_carrier
+#check PeriodScaling.bound_automorphism
+#check PeriodScaling.other
+#check PeriodScaling.not_only_identity_and_conjugation
+#check PeriodScaling.translates
+#check PeriodScaling.simultaneous
 
 #print axioms MultivariableMahlerMeasure.boyd_mahler_measure_strict_hierarchy_conjecture
 #print axioms MultivariableMahlerMeasure.hierarchy_by_independence
@@ -123,6 +146,9 @@ import CMRelative.ComplexVolume
 #print axioms ChowlaMilnor.Dimension.product
 #print axioms ChowlaMilnor.Dimension.polynomial_product
 #print axioms ChowlaMilnor.Dimension.products_test
+#print axioms ChowlaMilnor.Transport.dirichlet_quotient
+#print axioms ChowlaMilnor.Transport.disk_quotient
+#print axioms ChowlaMilnor.Transport.family_quotient
 #print axioms ChowlaMilnor.Multiple.exact_mzv
 #print axioms ChowlaMilnor.Multiple.exact_power_mzv
 #print axioms ChowlaMilnor.Multiple.exact_mzv_space
@@ -139,3 +165,19 @@ import CMRelative.ComplexVolume
 #print axioms ChowlaMilnor.Fibers.volume_product
 #print axioms ChowlaMilnor.Fibers.complex_wan_two
 #print axioms ChowlaMilnor.Fibers.exact_mixed
+#print axioms ChowlaMilnor.Contraction.mahler_quotient
+#print axioms ChowlaMilnor.Contraction.mahler_intersection
+#print axioms ChowlaMilnor.Contraction.measure_field
+#print axioms ChowlaMilnor.Contraction.prime_field
+#print axioms ChowlaMilnor.Automorphisms.entry
+#print axioms ChowlaMilnor.Automorphisms.exists_derivation
+#print axioms ChowlaMilnor.Automorphisms.period_iff
+#print axioms PeriodScaling.action
+#print axioms PeriodScaling.arbitrary_scale
+#print axioms PeriodScaling.wan_automorphism
+#print axioms PeriodScaling.bound_carrier
+#print axioms PeriodScaling.bound_automorphism
+#print axioms PeriodScaling.other
+#print axioms PeriodScaling.not_only_identity_and_conjugation
+#print axioms PeriodScaling.translates
+#print axioms PeriodScaling.simultaneous

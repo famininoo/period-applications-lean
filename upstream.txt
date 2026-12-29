@@ -37,8 +37,11 @@ Mathlib.Data.Nat.GCD.BigOperators
 Mathlib.FieldTheory.AlgebraicClosure
 Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 Mathlib.FieldTheory.LinearDisjoint
+Mathlib.LinearAlgebra.Basis.VectorSpace
+Mathlib.LinearAlgebra.DFinsupp
 Mathlib.LinearAlgebra.Determinant
 Mathlib.LinearAlgebra.Dual.Lemmas
+Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 Mathlib.MeasureTheory.Constructions.Pi
 Mathlib.MeasureTheory.Function.Jacobian
 Mathlib.MeasureTheory.Integral.DominatedConvergence
@@ -63,9 +66,12 @@ Mathlib.RingTheory.Adjoin.Polynomial.Basic
 Mathlib.RingTheory.Algebraic.Cardinality
 Mathlib.RingTheory.Algebraic.Integral
 Mathlib.RingTheory.AlgebraicIndependent.Transcendental
+Mathlib.RingTheory.Coprime.Lemmas
 Mathlib.RingTheory.Derivation.Lie
 Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
+Mathlib.RingTheory.Nullstellensatz
 Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
+Mathlib.RingTheory.Polynomial.UniqueFactorization
 Mathlib.Tactic.FieldSimp
 Mathlib.Tactic.FinCases
 Mathlib.Tactic.FunProp
@@ -103,6 +109,7 @@ OAI.NumberTheory.Transcendence.MixedTate.OneKummer
 OAI.NumberTheory.Transcendence.MixedTate.TMatrix.Tensor
 OAI.NumberTheory.Transcendence.MixedTate.TMatrix.Velocity
 OAI.NumberTheory.Transcendence.MumfordTate.A.HodgeAssembly
+OAI.NumberTheory.Transcendence.MumfordTate.KZ.CellReverse
 OAI.NumberTheory.Transcendence.MumfordTate.KZ.Defs
 OAI.NumberTheory.Transcendence.MumfordTate.KZ.DegreeProof
 OAI.NumberTheory.Transcendence.MumfordTate.KZ.DegreeStatement

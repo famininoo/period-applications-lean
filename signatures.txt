@@ -200,6 +200,31 @@ ChowlaMilnor.Dimension.products_test {N : ℕ} [NeZero N] {J : Type} {I : J → 
           MvPolynomial.C ((algebraMap ↥OAI.NumberTheory.Transcendence.qbar ↥(Strict.Motion.base 0)) (c j)) *
             ∏ i, ChowlaMilnor.Relative.normal (k j i) ⋯ (a j i) =
         0
+ChowlaMilnor.Transport.dirichlet_quotient {I : Type} [Finite I]
+  (i : I → OAI.NumberTheory.Transcendence.MixedTate.DLIndex) (hi : Function.Injective i)
+  (P Q : MvPolynomial (Option I) ↥OAI.NumberTheory.Transcendence.qbar)
+  (hne : (MvPolynomial.aeval (ChowlaMilnor.Transport.withPi fun j => (i j).val)) Q ≠ 0) :
+  (MvPolynomial.aeval (ChowlaMilnor.Transport.withPi fun j => (i j).val)) P /
+        (MvPolynomial.aeval (ChowlaMilnor.Transport.withPi fun j => (i j).val)) Q ∈
+      OAI.NumberTheory.Transcendence.KZ.periodRing ↔
+    Q ∣ P
+ChowlaMilnor.Transport.disk_quotient {z : ℂ} (ha : IsAlgebraic ℚ z) (hz : ‖z‖ ≤ 1) {s : Set ℕ} [Finite ↑s]
+  (hs : ∀ n ∈ s, 2 ≤ n) (he : ∀ n ∈ s, ¬Polylog.Power.Tower.Exceptional z n)
+  (P Q : MvPolynomial (Option ↑s) ↥OAI.NumberTheory.Transcendence.qbar)
+  (hne : (MvPolynomial.aeval (ChowlaMilnor.Transport.withPi fun n => Polylog.series (↑n) z)) Q ≠ 0) :
+  (MvPolynomial.aeval (ChowlaMilnor.Transport.withPi fun n => Polylog.series (↑n) z)) P /
+        (MvPolynomial.aeval (ChowlaMilnor.Transport.withPi fun n => Polylog.series (↑n) z)) Q ∈
+      OAI.NumberTheory.Transcendence.KZ.periodRing ↔
+    Q ∣ P
+ChowlaMilnor.Transport.family_quotient {I : Type} [Finite I] {J : Type} {x : J → ℂˣ}
+  (hx : ∀ (j : J), Polylog.Power.Closed (x j)) (hi : Polylog.Power.Multiplicative x) (a : I → J) (k : I → ℕ)
+  (hk : ∀ (i : I), 3 ≤ k i) (he : ∀ (i : I), k i = 3 → ↑(x (a i)) ∉ Polylog.Dilog.exceptional)
+  (hidx : Function.Injective fun i => (a i, k i)) (P Q : MvPolynomial (Option I) ↥OAI.NumberTheory.Transcendence.qbar)
+  (hne : (MvPolynomial.aeval (ChowlaMilnor.Transport.withPi fun i => Polylog.series (k i) ↑(x (a i)))) Q ≠ 0) :
+  (MvPolynomial.aeval (ChowlaMilnor.Transport.withPi fun i => Polylog.series (k i) ↑(x (a i)))) P /
+        (MvPolynomial.aeval (ChowlaMilnor.Transport.withPi fun i => Polylog.series (k i) ↑(x (a i)))) Q ∈
+      OAI.NumberTheory.Transcendence.KZ.periodRing ↔
+    Q ∣ P
 ChowlaMilnor.Multiple.exact_mzv {s : List ℕ} (hs : OAI.NumberTheory.Transcendence.MixedTate.Hoffman.Admissible s) :
   OAI.NumberTheory.Transcendence.KZ.IsRealPeriodIn s.sum (OAI.NumberTheory.Transcendence.MixedTate.Hoffman.mzv s) ∧
     ∀ d < s.sum,
@@ -264,6 +289,97 @@ ChowlaMilnor.Fibers.exact_mixed {I J T : Type} [Fintype I] [Fintype J] [Fintype 
             ∏ j, ChowlaMilnor.Hypercube.H (m j) (q j) (a j)) *
           ∏ i, Polylog.series (l i) ↑(t i) ^ p i ∧
       ChowlaMilnor.Fibers.Exact (∑ i, (s i).sum + ∑ j, m j + ∑ i, p i * l i) z
+ChowlaMilnor.Contraction.mahler_quotient {I : Type} [Finite I] (n : I → ℕ) (p : I → Strict.Motion.Point)
+  (hn : ∀ (i : I), 1 ≤ n i) (hp : ∀ (i : I), 2 ^ (n i + 1) ≤ ↑(p i))
+  (hi : ∀ (a : ℕ), Strict.Motion.MulIndependent fun i => p ↑i)
+  (P Q : MvPolynomial (Option I) ↥OAI.NumberTheory.Transcendence.qbar)
+  (hne :
+    (MvPolynomial.aeval (ChowlaMilnor.Transport.withPi fun i => ChowlaMilnor.Witnesses.normalized (n i) (p i))) Q ≠ 0) :
+  (MvPolynomial.aeval (ChowlaMilnor.Transport.withPi fun i => ChowlaMilnor.Witnesses.normalized (n i) (p i))) P /
+        (MvPolynomial.aeval (ChowlaMilnor.Transport.withPi fun i => ChowlaMilnor.Witnesses.normalized (n i) (p i))) Q ∈
+      OAI.NumberTheory.Transcendence.KZ.periodRing ↔
+    Q ∣ P
+ChowlaMilnor.Contraction.mahler_intersection {I : Type} [Finite I] (n : I → ℕ) (p : I → Strict.Motion.Point)
+  (hn : ∀ (i : I), 1 ≤ n i) (hp : ∀ (i : I), 2 ^ (n i + 1) ≤ ↑(p i))
+  (hi : ∀ (a : ℕ), Strict.Motion.MulIndependent fun i => p ↑i) {z : ℂ}
+  (hz :
+    z ∈
+      IntermediateField.adjoin (↥OAI.NumberTheory.Transcendence.qbar)
+        (Set.range fun i => Strict.Motion.value (n i) (p i))) :
+  z ∈ OAI.NumberTheory.Transcendence.KZ.periodRing ↔ IsAlgebraic ℚ z
+ChowlaMilnor.Contraction.measure_field {I : Type} (n : I → ℕ) (p : I → Strict.Motion.Point) (hn : ∀ (i : I), 1 ≤ n i)
+  (hp : ∀ (i : I), 2 ^ (n i + 1) ≤ ↑(p i)) (hi : ∀ (a : ℕ), Strict.Motion.MulIndependent fun i => p ↑i) {z : ℂ}
+  (hz :
+    z ∈
+      IntermediateField.adjoin (↥OAI.NumberTheory.Transcendence.qbar)
+        (Set.range fun i => Strict.Motion.value (n i) (p i))) :
+  z ∈ OAI.NumberTheory.Transcendence.KZ.periodRing ↔ IsAlgebraic ℚ z
+ChowlaMilnor.Contraction.prime_field {z : ℂ}
+  (hz : z ∈ IntermediateField.adjoin (↥OAI.NumberTheory.Transcendence.qbar) (Set.range Strict.Motion.family)) :
+  z ∈ OAI.NumberTheory.Transcendence.KZ.periodRing ↔ IsAlgebraic ℚ z
+ChowlaMilnor.Automorphisms.entry {n d : ℕ} {s : ℚ →+* ℂ}
+  {X : OAI.NumberTheory.Transcendence.Cell (AlgebraicGeometry.SchFT ℚ)}
+  (h : OAI.NumberTheory.Transcendence.KZ.Suitable d X) (r : X.Frames s 0 (Fin n)) (a b : Fin n) :
+  ↑r.period⁻¹ a b ∈ ChowlaMilnor.Fibers.semiSpan d
+ChowlaMilnor.Automorphisms.exists_derivation :
+  ∃ D,
+    D ↑Real.pi = ↑Real.pi ∧
+      ∀ (n : ℕ),
+        ∀ x ∈ ChowlaMilnor.Fibers.semiSpan n,
+          ∃ V,
+            Module.Finite ↥OAI.NumberTheory.Transcendence.qbar ↥V ∧
+              x ∈ V ∧ V ≤ ChowlaMilnor.Fibers.semiSpan n ∧ ∀ z ∈ V, D z ∈ V
+ChowlaMilnor.Automorphisms.period_iff (z : ℂ) :
+  z ∈ OAI.NumberTheory.Transcendence.KZ.periodRing ↔ ∃ n, z ∈ ChowlaMilnor.Fibers.semiSpan n
+PeriodScaling.action {K A : Type} [Field K] [Field A] [Algebra K A] [IsAlgClosed K] {P : Subalgebra K A}
+  {V : ℕ → Submodule K A} {D : Module.End K A} (h : PeriodScaling.Filtered P V D) (χ : K → K) (h0 : χ 0 = 1)
+  (hχ : ∀ (a b : K), χ (a + b) = χ a * χ b) :
+  ∃ σ, (∀ (x : ↥P) (n : ℕ), ↑x ∈ V n ↔ ↑(σ x) ∈ V n) ∧ ∀ (a : K) (x : ↥P), ↑x ∈ D.maxGenEigenspace a → ↑(σ x) = χ a • ↑x
+PeriodScaling.arbitrary_scale (c : ↥OAI.NumberTheory.Transcendence.qbar) (hc : c ≠ 0) :
+  ∃ σ,
+    (∀ (z : ↥OAI.NumberTheory.Transcendence.KZ.periodRing) (n : ℕ),
+        ChowlaMilnor.Fibers.ComplexVolumeIn (n + 1) ↑z ↔ ChowlaMilnor.Fibers.ComplexVolumeIn (n + 1) ↑(σ z)) ∧
+      (∀ (z : ↥OAI.NumberTheory.Transcendence.KZ.periodRing), ↑z ∈ OAI.NumberTheory.Transcendence.qbar → ↑(σ z) = ↑z) ∧
+        ↑(σ PeriodScaling.piPeriod) = ↑c * ↑Real.pi
+PeriodScaling.wan_automorphism (c : ℂ) (ha : IsAlgebraic ℚ c) (hc : c ≠ 0) :
+  ∃ σ,
+    (∀ (z : ↥OAI.NumberTheory.Transcendence.KZ.periodRing) (n : ℕ),
+        ChowlaMilnor.Fibers.ComplexWan (↑z) n ↔ ChowlaMilnor.Fibers.ComplexWan (↑(σ z)) n) ∧
+      (∀ (z : ↥OAI.NumberTheory.Transcendence.KZ.periodRing), IsAlgebraic ℚ ↑z → ↑(σ z) = ↑z) ∧
+        ↑(σ PeriodScaling.piPeriod) = c * ↑Real.pi
+PeriodScaling.bound_carrier (z : ℂ) : z ∈ OAI.NumberTheory.Transcendence.KZ.periodRing ↔ ∃ n, PeriodScaling.Bound n z
+PeriodScaling.bound_automorphism (c : ℂ) (ha : IsAlgebraic ℚ c) (hc : c ≠ 0) :
+  ∃ σ,
+    (∀ (z : ↥OAI.NumberTheory.Transcendence.KZ.periodRing.toSubring) (n : ℕ),
+        PeriodScaling.Bound n ↑z ↔ PeriodScaling.Bound n ↑(σ z)) ∧
+      (∀ (z : ↥OAI.NumberTheory.Transcendence.KZ.periodRing.toSubring), IsAlgebraic ℚ ↑z → ↑(σ z) = ↑z) ∧
+        ↑(σ ⟨↑Real.pi, Strict.Bridge.pi_mem⟩) = c * ↑Real.pi
+PeriodScaling.other :
+  ∃ σ,
+    (∀ (z : ↥OAI.NumberTheory.Transcendence.KZ.periodRing.toSubring) (n : ℕ),
+        PeriodScaling.Bound n ↑z ↔ PeriodScaling.Bound n ↑(σ z)) ∧
+      ↑(σ ⟨↑Real.pi, Strict.Bridge.pi_mem⟩) = 2 * ↑Real.pi
+PeriodScaling.not_only_identity_and_conjugation :
+  ¬∃ P,
+      (∀ (z : ℂ), z ∈ P ↔ ∃ d, PeriodScaling.Bound d z) ∧
+        ∀ (σ : ↥P ≃+* ↥P),
+          (∀ (z : ↥P) (d : ℕ), PeriodScaling.Bound d ↑z ↔ PeriodScaling.Bound d ↑(σ z)) →
+            (∀ (z : ↥P), ↑(σ z) = ↑z) ∨ ∀ (z : ↥P), ↑(σ z) = star ↑z
+PeriodScaling.translates (a : Nat.Primes → ↥OAI.NumberTheory.Transcendence.qbar) :
+  ∃ σ,
+    PeriodScaling.IsFiltered σ ∧
+      σ PeriodScaling.piPeriod = PeriodScaling.piPeriod ∧
+        ∀ (p : Nat.Primes),
+          ↑(σ (PeriodScaling.logPoint p)) =
+            OAI.NumberTheory.Transcendence.primeLog p + ↑(a p) * OAI.NumberTheory.Transcendence.tatePeriod
+PeriodScaling.simultaneous :
+  ∃ f,
+    ∀ (a : Nat.Primes → ↥OAI.NumberTheory.Transcendence.qbar),
+      PeriodScaling.IsFiltered (f a) ∧
+        (f a) PeriodScaling.piPeriod = PeriodScaling.piPeriod ∧
+          ∀ (p : Nat.Primes),
+            ↑((f a) (PeriodScaling.logPoint p)) =
+              OAI.NumberTheory.Transcendence.primeLog p + ↑(a p) * OAI.NumberTheory.Transcendence.tatePeriod
 'MultivariableMahlerMeasure.boyd_mahler_measure_strict_hierarchy_conjecture' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -317,6 +433,9 @@ ChowlaMilnor.Fibers.exact_mixed {I J T : Type} [Fintype I] [Fintype J] [Fintype 
 'ChowlaMilnor.Dimension.product' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ChowlaMilnor.Dimension.polynomial_product' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ChowlaMilnor.Dimension.products_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowlaMilnor.Transport.dirichlet_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowlaMilnor.Transport.disk_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowlaMilnor.Transport.family_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ChowlaMilnor.Multiple.exact_mzv' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ChowlaMilnor.Multiple.exact_power_mzv' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ChowlaMilnor.Multiple.exact_mzv_space' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -333,3 +452,19 @@ ChowlaMilnor.Fibers.exact_mixed {I J T : Type} [Fintype I] [Fintype J] [Fintype 
 'ChowlaMilnor.Fibers.volume_product' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ChowlaMilnor.Fibers.complex_wan_two' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ChowlaMilnor.Fibers.exact_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowlaMilnor.Contraction.mahler_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowlaMilnor.Contraction.mahler_intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowlaMilnor.Contraction.measure_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowlaMilnor.Contraction.prime_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowlaMilnor.Automorphisms.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowlaMilnor.Automorphisms.exists_derivation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowlaMilnor.Automorphisms.period_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodScaling.action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodScaling.arbitrary_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodScaling.wan_automorphism' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodScaling.bound_carrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodScaling.bound_automorphism' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodScaling.other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodScaling.not_only_identity_and_conjugation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodScaling.translates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodScaling.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
